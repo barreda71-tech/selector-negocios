@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Selector de Modelo | Negocios Desde Casa Hoy</title>
+  <meta name="description" content="Responde 8 preguntas y descubre el modelo más realista para generar ingresos desde casa en LATAM." />
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#0f1b34;
+      --card2:#0d1730;
+      --text:#eaf0ff;
+      --muted:rgba(234,240,255,.75);
+      --line:rgba(234,240,255,.14);
+      --accent:#63e6be;
+      --accent2:#7aa7ff;
+      --warn:#ffd43b;
+      --danger:#ff6b6b;
+      --shadow:0 18px 45px rgba(0,0,0,.35);
+      --r:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background: radial-gradient(900px 450px at 20% 10%, rgba(122,167,255,.18), transparent 55%),
+                  radial-gradient(900px 450px at 80% 0%, rgba(99,230,190,.16), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.55;
+    }
+    a{color:inherit}
+    .wrap{max-width:980px;margin:0 auto;padding:28px 18px 44px}
+    .topbar{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      margin-bottom:18px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:10px;text-decoration:none;
+      padding:10px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);
+    }
+    .dot{width:10px;height:10px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+    .pill{
+      font-size:12px; letter-spacing:.02em;
+      padding:8px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);
+      color:var(--muted);
+    }
+    header{
+      padding:22px 20px;
+      border:1px solid var(--line);
+      border-radius:var(--r);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      box-shadow:var(--shadow);
+    }
+    h1{margin:0 0 8px;font-size:30px;line-height:1.15}
+    .sub{margin:0;color:var(--muted);max-width:72ch}
+    .grid{
+      display:grid;gap:16px;
+      grid-template-columns: 1.15fr .85fr;
+      margin-top:16px;
+    }
+    @media (max-width: 900px){
+      .grid{grid-template-columns:1fr}
+      h1{font-size:26px}
+    }
+    .card{
+      border:1px solid var(--line);
+      border-radius:var(--r);
+      background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .card .inner{padding:18px}
+    .small{font-size:13px;color:var(--muted)}
+    .progressWrap{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:10px 0 0}
+    .bar{
+      height:10px;flex:1;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;border:1px solid var(--line);
+    }
+    .bar > div{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+    .qTitle{margin:0 0 12px;font-size:18px}
+    .answers{display:grid;gap:10px}
+    button.opt{
+      text-align:left;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      color:var(--text);
+      padding:12px 12px;
+      border-radius:14px;
+      cursor:pointer;
+      transition:transform .06s ease, background .15s ease, border-color .15s ease;
+    }
+    button.opt:hover{background:rgba(255,255,255,.06);border-color:rgba(234,240,255,.22)}
+    button.opt:active{transform:translateY(1px)}
+    .nav{
+      display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:14px
+    }
+    .btn{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      color:var(--text);
+      padding:10px 12px;border-radius:14px;
+      cursor:pointer;
+    }
+    .btn.primary{
+      border-color:rgba(99,230,190,.35);
+      background:rgba(99,230,190,.10);
+    }
+    .btn.danger{
+      border-color:rgba(255,107,107,.35);
+      background:rgba(255,107,107,.10);
+    }
+    .btn:disabled{opacity:.45;cursor:not-allowed}
+    .asideList{margin:10px 0 0;padding-left:18px}
+    .tag{
+      display:inline-block;margin-top:10px;
+      font-size:12px;color:var(--muted);
+      padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.02);
+    }
+    .resultTitle{margin:0 0 8px;font-size:22px}
+    .resultLead{margin:0;color:var(--muted)}
+    .callouts{display:grid;gap:10px;margin-top:14px}
+    .call{
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:12px;
+      background:rgba(255,255,255,.03);
+    }
+    .call strong{color:var(--text)}
+    .links{
+      display:flex;gap:10px;flex-wrap:wrap;margin-top:14px
+    }
+    .linkBtn{
+      text-decoration:none;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      padding:10px 12px;border-radius:14px;
+      display:inline-flex;align-items:center;gap:8px;
+    }
+    .linkBtn.accent{border-color:rgba(99,230,190,.35);background:rgba(99,230,190,.10)}
+    footer{margin-top:16px;color:var(--muted);font-size:12px;text-align:center}
+    .hidden{display:none !important;}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="https://negociosdesdecasahoy.com/" target="_blank" rel="noopener">
+        <span class="dot"></span>
+        <span><strong>Negocios Desde Casa Hoy</strong></span>
+      </a>
+      <span class="pill">Selector sin login · No guarda datos</span>
+    </div>
+
+    <header>
+      <h1>Selector de modelo para generar ingresos desde casa</h1>
+      <p class="sub">
+        Responde 8 preguntas rápidas y te recomiendo el modelo más realista para tu situación actual (LATAM).
+        Al final te dejo enlaces directos a guías y recursos del sitio para que no te pierdas.
+      </p>
+    </header>
+
+    <div class="grid">
+      <!-- QUIZ -->
+      <section class="card" aria-label="Cuestionario">
+        <div class="inner">
+          <div class="progressWrap">
+            <div class="small"><span id="stepText">Pregunta 1</span> de <span id="stepTotal">8</span></div>
+            <div class="small"><span id="answeredText">0</span>/8 respondidas</div>
+          </div>
+          <div class="bar" aria-label="Progreso"><div id="barFill"></div></div>
+
+          <h2 class="qTitle" id="qTitle">...</h2>
+          <div class="answers" id="answers"></div>
+
+          <div class="nav">
+            <button class="btn" id="backBtn" type="button">← Atrás</button>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn danger" id="resetBtn" type="button">Reiniciar</button>
+              <button class="btn primary" id="nextBtn" type="button">Siguiente →</button>
+            </div>
+          </div>
+
+          <p class="small" style="margin-top:10px;">
+            Consejo: responde según tu realidad de hoy (tiempo, urgencia, tolerancia a la incertidumbre).
+          </p>
+        </div>
+      </section>
+
+      <!-- ASIDE -->
+      <aside class="card" aria-label="Cómo interpretar">
+        <div class="inner">
+          <h3 style="margin:0 0 8px;">Qué vas a obtener</h3>
+          <p class="small" style="margin:0 0 10px;">
+            Una recomendación entre 3 rutas (y qué hacer primero):
+          </p>
+          <ul class="asideList">
+            <li><strong>Servicios digitales</strong> (ingreso más rápido)</li>
+            <li><strong>Contenido + afiliados</strong> (activo a mediano plazo)</li>
+            <li><strong>Híbrido</strong> (servicios + contenido para escalar)</li>
+          </ul>
+          <span class="tag">Resultado con explicación + enlaces</span>
+
+          <div class="callouts" style="margin-top:14px;">
+            <div class="call">
+              <strong>Importante:</strong> este selector no promete dinero rápido. Solo te ayuda a elegir un camino con foco.
+            </div>
+            <div class="call">
+              <strong>Tip:</strong> si te sale “Servicios”, no es “menos”. Es una ruta inteligente para empezar y ganar confianza.
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- RESULTS -->
+    <section class="card hidden" id="resultCard" aria-label="Resultado">
+      <div class="inner">
+        <h2 class="resultTitle" id="resultTitle"></h2>
+        <p class="resultLead" id="resultLead"></p>
+
+        <div class="callouts" id="resultCallouts"></div>
+
+        <div class="links" id="resultLinks"></div>
+
+        <div class="nav" style="margin-top:16px;">
+          <button class="btn" id="retakeBtn" type="button">↺ Rehacer el test</button>
+          <a class="linkBtn accent" href="https://negociosdesdecasahoy.com/" target="_blank" rel="noopener">Ir al inicio del sitio ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Hecho para orientar al visitante con claridad. Puedes editar preguntas y enlaces dentro del archivo.
+    </footer>
+  </div>
+
+  <script>
+    // ====== CONFIG: enlaces internos del sitio (ajusta si cambian URLs) ======
+    const LINKS = {
+      home: "https://negociosdesdecasahoy.com/",
+      guia01: "https://negociosdesdecasahoy.com/guia-01-tu-primer-ingreso-desde-casa-en-7-dias",
+      descargarGuia01: "https://negociosdesdecasahoy.com/descargar-guia-01",
+      cobrarUSD: "https://negociosdesdecasahoy.com/cobrar-en-usd-desde-latam-sin-problemas-peru",
+      resenas: "https://negociosdesdecasahoy.com/resenas",
+      guias: "https://negociosdesdecasahoy.com/guias-de-negocios-desde-casa"
+    };
+
+    // ====== MODELOS / PUNTAJES ======
+    // S = Servicios (ingreso rápido)
+    // C = Contenido + Afiliados (activo mediano plazo)
+    // H = Híbrido (mezcla inteligente)
+    const MODELS = ["S","C","H"];
+
+    // ====== PREGUNTAS ======
+    // Cada opción suma puntos a 1 o más modelos
+    const QUESTIONS = [
+      {
+        title: "1) ¿Qué tan urgente es para ti generar ingresos?",
+        options: [
+          { text: "Muy urgente: necesito ver ingresos pronto.", score: {S: 3, H: 2, C: 0} },
+          { text: "Moderado: puedo esperar unas semanas/meses si el camino es sólido.", score: {S: 1, H: 2, C: 2} },
+          { text: "Poco urgente: prefiero construir algo escalable a mediano plazo.", score: {S: 0, H: 1, C: 3} }
+        ]
+      },
+      {
+        title: "2) ¿Cuánto tiempo real tienes por semana para dedicarle?",
+        options: [
+          { text: "1–3 horas/semana (muy poco tiempo).", score: {S: 1, H: 1, C: 2} },
+          { text: "4–7 horas/semana (constante, pero limitado).", score: {S: 2, H: 2, C: 2} },
+          { text: "8+ horas/semana (puedo sostener un plan).", score: {S: 3, H: 3, C: 3} }
+        ]
+      },
+      {
+        title: "3) ¿Qué te describe mejor hoy?",
+        options: [
+          { text: "Me siento cómodo hablando con personas/cliente y ofreciendo ayuda.", score: {S: 3, H: 2, C: 0} },
+          { text: "Prefiero trabajar en silencio: escribir/crear sin depender de clientes.", score: {S: 0, H: 2, C: 3} },
+          { text: "Puedo hacer ambas cosas si el plan es claro.", score: {S: 2, H: 3, C: 2} }
+        ]
+      },
+      {
+        title: "4) ¿Qué tan bien toleras la incertidumbre al inicio?",
+        options: [
+          { text: "Baja: me frustra trabajar sin ver resultados.", score: {S: 3, H: 2, C: 0} },
+          { text: "Media: puedo sostener un proceso si entiendo el porqué.", score: {S: 2, H: 3, C: 2} },
+          { text: "Alta: puedo construir a mediano plazo sin problema.", score: {S: 0, H: 2, C: 3} }
+        ]
+      },
+      {
+        title: "5) ¿Qué tan importante es para ti ganar en dólares (USD)?",
+        options: [
+          { text: "Muy importante: quiero enfocarme en ingresos en USD.", score: {S: 2, H: 2, C: 2} },
+          { text: "Me interesa, pero primero quiero tener claridad y foco.", score: {S: 2, H: 3, C: 2} },
+          { text: "No es prioridad ahora; quiero comenzar con lo que tenga a mano.", score: {S: 3, H: 2, C: 1} }
+        ]
+      },
+      {
+        title: "6) ¿Qué prefieres construir?",
+        options: [
+          { text: "Ingresos por trabajo (servicios): empiezo rápido y aprendo haciendo.", score: {S: 3, H: 2, C: 0} },
+          { text: "Un sitio/blog que crezca con el tiempo (activo digital).", score: {S: 0, H: 2, C: 3} },
+          { text: "Un camino mixto: ingreso por servicios + contenido para escalar.", score: {S: 2, H: 3, C: 2} }
+        ]
+      },
+      {
+        title: "7) ¿Qué tan cómodo te sientes recomendando herramientas (afiliados) con transparencia?",
+        options: [
+          { text: "Me siento cómodo si la recomendación es honesta y útil.", score: {S: 1, H: 2, C: 3} },
+          { text: "Me da algo de duda; prefiero primero aportar valor sin recomendar.", score: {S: 2, H: 3, C: 1} },
+          { text: "No me interesa ese modelo por ahora.", score: {S: 3, H: 2, C: 0} }
+        ]
+      },
+      {
+        title: "8) ¿Qué quieres que pase en 90 días?",
+        options: [
+          { text: "Tener un ingreso estable aunque sea pequeño.", score: {S: 3, H: 2, C: 0} },
+          { text: "Tener una ruta clara + primeras señales de crecimiento.", score: {S: 2, H: 3, C: 2} },
+          { text: "Tener un activo digital encaminado (contenido/afiliados).", score: {S: 0, H: 2, C: 3} }
+        ]
+      }
+    ];
+
+    // ====== ESTADO ======
+    let step = 0;
+    const answers = new Array(QUESTIONS.length).fill(null);
+
+    const els = {
+      stepText: document.getElementById("stepText"),
+      stepTotal: document.getElementById("stepTotal"),
+      answeredText: document.getElementById("answeredText"),
+      barFill: document.getElementById("barFill"),
+      qTitle: document.getElementById("qTitle"),
+      answers: document.getElementById("answers"),
+      backBtn: document.getElementById("backBtn"),
+      nextBtn: document.getElementById("nextBtn"),
+      resetBtn: document.getElementById("resetBtn"),
+      resultCard: document.getElementById("resultCard"),
+      resultTitle: document.getElementById("resultTitle"),
+      resultLead: document.getElementById("resultLead"),
+      resultCallouts: document.getElementById("resultCallouts"),
+      resultLinks: document.getElementById("resultLinks"),
+      retakeBtn: document.getElementById("retakeBtn")
+    };
+
+    els.stepTotal.textContent = QUESTIONS.length;
+
+    function countAnswered(){
+      return answers.filter(a => a !== null).length;
+    }
+
+    function updateProgress(){
+      const answered = countAnswered();
+      els.answeredText.textContent = answered;
+      const pct = Math.round((answered / QUESTIONS.length) * 100);
+      els.barFill.style.width = pct + "%";
+      els.stepText.textContent = "Pregunta " + (step + 1);
+    }
+
+    function renderQuestion(){
+      // hide result
+      els.resultCard.classList.add("hidden");
+
+      const q = QUESTIONS[step];
+      els.qTitle.textContent = q.title;
+
+      els.answers.innerHTML = "";
+      q.options.forEach((opt, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt";
+        const chosen = answers[step] === idx;
+        b.innerHTML = (chosen ? "✅ " : "") + opt.text;
+        b.addEventListener("click", () => {
+          answers[step] = idx;
+          renderQuestion();
+          updateProgress();
+          // auto-advance if not last question
+          if(step < QUESTIONS.length - 1){
+            setTimeout(()=>{ step++; renderQuestion(); updateProgress(); }, 140);
+          } else {
+            // last answered -> show result
+            setTimeout(()=>{ showResult(); }, 180);
+          }
+        });
+        els.answers.appendChild(b);
+      });
+
+      els.backBtn.disabled = step === 0;
+      els.nextBtn.disabled = answers[step] === null;
+
+      updateProgress();
+    }
+
+    function computeScores(){
+      const totals = {S:0,C:0,H:0};
+      answers.forEach((aIdx, qIdx) => {
+        if(aIdx === null) return;
+        const opt = QUESTIONS[qIdx].options[aIdx];
+        Object.keys(opt.score).forEach(k => totals[k] += opt.score[k]);
+      });
+      return totals;
+    }
+
+    function decideModel(totals){
+      const entries = Object.entries(totals).sort((a,b)=> b[1]-a[1]);
+      const top = entries[0][0];
+      const second = entries[1][0];
+      const diff = entries[0][1] - entries[1][1];
+
+      // If close tie, recommend hybrid as safer
+      if(diff <= 2) return "H";
+      return top;
+    }
+
+    function modelCopy(model, totals){
+      // Copy aligned to your site + internal links
+      if(model === "S"){
+        return {
+          title: "Tu mejor ruta ahora: Servicios digitales (ingreso más rápido)",
+          lead: "Por tus respuestas, lo más realista es empezar generando ingresos por servicios. Es la vía con menos fricción: acción → resultado → aprendizaje.",
+          callouts: [
+            {
+              strong: "Qué hacer primero (hoy):",
+              text: "Sigue una ruta corta y concreta para tu primer ingreso. Te recomiendo empezar por la Guía 01."
+            },
+            {
+              strong: "Segundo paso:",
+              text: "Cuando ya tengas claridad, complementa con contenido/afiliados para que tu esfuerzo se vuelva más escalable."
+            },
+            {
+              strong: "Extra útil (LATAM):",
+              text: "Si tu objetivo es cobrar en USD, revisa la guía de cobros para evitar trabas comunes."
+            }
+          ],
+          links: [
+            { text: "Ver Guía 01 (primer ingreso)", href: LINKS.guia01, accent: true },
+            { text: "Descargar Guía 01", href: LINKS.descargarGuia01 },
+            { text: "Cómo cobrar en USD (LATAM)", href: LINKS.cobrarUSD },
+            { text: "Reseñas de herramientas", href: LINKS.resenas }
+          ]
+        };
+      }
+
+      if(model === "C"){
+        return {
+          title: "Tu mejor ruta ahora: Contenido + afiliados (activo a mediano plazo)",
+          lead: "Tus respuestas indican que puedes construir un activo digital: contenido útil que atrae visitas y se monetiza con afiliados/reseñas de forma transparente.",
+          callouts: [
+            {
+              strong: "Qué hacer primero (esta semana):",
+              text: "Empieza con una guía base (pilar) y enlázala a recursos prácticos. La Guía 01 te puede servir como ruta de inicio."
+            },
+            {
+              strong: "Segundo paso:",
+              text: "Crea reseñas honestas de herramientas que la gente necesita de verdad (hosting, pagos, etc.)."
+            },
+            {
+              strong: "Extra útil (LATAM):",
+              text: "Incluye siempre soluciones para cobros en USD y limitaciones locales: eso te diferencia."
+            }
+          ],
+          links: [
+            { text: "Guías del sitio", href: LINKS.guias, accent: true },
+            { text: "Reseñas de herramientas", href: LINKS.resenas, accent: true },
+            { text: "Cobrar en USD desde LATAM", href: LINKS.cobrarUSD },
+            { text: "Descargar Guía 01", href: LINKS.descargarGuia01 }
+          ]
+        };
+      }
+
+      // Hybrid default
+      return {
+        title: "Tu mejor ruta ahora: Híbrido (servicios + contenido para escalar)",
+        lead: "Lo más inteligente para tu caso es combinar: servicios para generar ingresos antes y contenido para construir un activo que escale con el tiempo.",
+        callouts: [
+          {
+            strong: "Qué hacer primero (hoy):",
+            text: "Arranca por una guía corta que te ponga en movimiento y te ayude a elegir un camino concreto."
+          },
+          {
+            strong: "Segundo paso (2–4 semanas):",
+            text: "Publica contenido útil con intención práctica y enlázalo a reseñas/herramientas cuando sea natural."
+          },
+          {
+            strong: "Extra útil (LATAM):",
+            text: "Resuelve el tema cobros desde el inicio. Ahí muchos se traban."
+          }
+        ],
+        links: [
+          { text: "Guía 01 (ruta de inicio)", href: LINKS.guia01, accent: true },
+          { text: "Cobrar en USD (LATAM)", href: LINKS.cobrarUSD, accent: true },
+          { text: "Reseñas de herramientas", href: LINKS.resenas },
+          { text: "Descargar Guía 01", href: LINKS.descargarGuia01 }
+        ]
+      };
+    }
+
+    function showResult(){
+      if(countAnswered() < QUESTIONS.length){
+        // If not all answered, stay
+        return;
+      }
+
+      const totals = computeScores();
+      const model = decideModel(totals);
+      const copy = modelCopy(model, totals);
+
+      // hide quiz area
+      document.querySelector(".grid").classList.add("hidden");
+
+      els.resultTitle.textContent = copy.title;
+      els.resultLead.textContent = copy.lead;
+
+      els.resultCallouts.innerHTML = "";
+      copy.callouts.forEach(c => {
+        const div = document.createElement("div");
+        div.className = "call";
+        div.innerHTML = `<strong>${escapeHtml(c.strong)}</strong> ${escapeHtml(c.text)}`;
+        els.resultCallouts.appendChild(div);
+      });
+
+      els.resultLinks.innerHTML = "";
+      copy.links.forEach(l => {
+        const a = document.createElement("a");
+        a.className = "linkBtn" + (l.accent ? " accent" : "");
+        a.href = l.href;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = l.text + " ↗";
+        els.resultLinks.appendChild(a);
+      });
+
+      els.resultCard.classList.remove("hidden");
+      updateProgress();
+    }
+
+    function escapeHtml(str){
+      return String(str)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    els.backBtn.addEventListener("click", () => {
+      if(step > 0){ step--; renderQuestion(); }
+    });
+
+    els.nextBtn.addEventListener("click", () => {
+      if(answers[step] === null) return;
+      if(step < QUESTIONS.length - 1){
+        step++;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    });
+
+    els.resetBtn.addEventListener("click", () => {
+      step = 0;
+      for(let i=0;i<answers.length;i++) answers[i] = null;
+      document.querySelector(".grid").classList.remove("hidden");
+      els.resultCard.classList.add("hidden");
+      renderQuestion();
+    });
+
+    els.retakeBtn.addEventListener("click", () => {
+      step = 0;
+      for(let i=0;i<answers.length;i++) answers[i] = null;
+      document.querySelector(".grid").classList.remove("hidden");
+      els.resultCard.classList.add("hidden");
+      renderQuestion();
+    });
+
+    // init
+    renderQuestion();
+  </script>
+</body>
+</html>
